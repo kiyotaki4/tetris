@@ -1,0 +1,33 @@
+*{
+    padding:0;
+    margin:0;
+    box-sizing: border-box;
+}
+.ebanat{
+    
+    background-color: royalblue;
+    width: 300px;
+    height: 600px;
+    display:flex;
+    flex-wrap: wrap;
+    margin:30px auto;
+}
+.ebanat div{
+    width: 30px;
+    height: 30px;
+    /* background-color: rgb(110, 194, 240); */
+}
+.figure {
+  background-color: tomato;
+}
+.buttons{
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    gap:10px;
+    
+}
+.buttons button{
+    font-size: 25px;
+    padding:10px;
+}
