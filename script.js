@@ -1,6 +1,7 @@
 const main_div = document.querySelector('.ebanat')
 const button_left = document.querySelector('.button_left')
 const button_right = document.querySelector('.button_right')
+const flip = document.querySelector('.flip')
 const row=20;
 const col =10;
 const default_figure = [
@@ -14,6 +15,10 @@ for(let c of default_figure){
             figure.push([...c])
         }
 const collision = []
+flip.addEventListener('click',()=>{
+    flipFigure()
+}
+)
 button_left.addEventListener('click',()=>{
     if (figure.some(([r, c]) => c - 1 < 0)) return
 
@@ -61,10 +66,27 @@ function ClearFigure(){
         figure_part.classList.remove('figure')
     }
 }
+function flipFigure(){
+    if (figure.length===0)return
+    const [pivotR,pivotC] = figure[1]
+    const temp = []
+
+    for(let [r,c] of figure){
+        const relR = r - pivotR
+        const relC = c - pivotC
+
+        const newR = pivotR + relC
+        const newC = pivotC - relR
+        temp.push([newR,newC])
+    }
+    if(temp.some(([r,c])=> r<0 || r>=row || c<0 || c>=col))return
+    ClearFigure()
+    figure =temp
+    CreateFigure()
+}
 function FigureDown(){
     if(figure.some(([r,c])=>r>=row-1 || isCollision(r+1,c))){
         figure.forEach(([eRow,eCol])=>collision.push([eRow,eCol]))
-        console.log(collision)
         figure = []
         for(let c of default_figure){
             figure.push([...c])
